@@ -30,6 +30,7 @@ in {
   # manage.
   home.sessionPath = [
     "$HOME/.local/bin"
+    "$HOME/.fly/bin"
     "$HOME/go/bin"
     "$HOME/.cargo/bin"
     "$HOME/.cache/rebar3/bin"
@@ -422,8 +423,9 @@ in {
       signing = {
         behavior = "own";
         backend = "ssh";
-        key = previous-ssh-key;
+        key = "~/.ssh/id_ed25519_sk";
         backends.ssh.allowed-signers = "~/.ssh/allowed-signers";
+        backends.ssh.program = "/opt/homebrew/bin/ssh-keygen";
       };
       git = {
         write-change-id-header = true;
